@@ -26,7 +26,7 @@ const fr = {
     experience: "Expérience",
     timeline: [
       {
-        year: "2023 – Présent",
+        year: "2015 – Présent",
         role: "Fondateur & Développeur Principal",
         company: "GUELICHWEB — Agence Digitale",
         desc: "Sites web, apps, automatisation IA, CRM, chatbots, branding et produits numériques. Prospection B2B sur la zone UEMOA.",
@@ -185,7 +185,7 @@ const en: TranslationTree = {
     experience: "Experience",
     timeline: [
       {
-        year: "2023 – Present",
+        year: "2015 – Present",
         role: "Founder & Lead Developer",
         company: "GUELICHWEB — Digital Agency",
         desc: "Websites, apps, AI automation, CRM, chatbots, branding and digital products. Active B2B outreach across the WAEMU region.",

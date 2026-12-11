@@ -1,5 +1,6 @@
 import { supabase } from "@/lib/supabase";
 import { featuredGraphic, featuredVideo, mergeFeaturedWebProjects } from "@/data/featuredProjects";
+import { pdfGraphic, pdfGraphicReplaces, withPdfVideos, withPdfWeb } from "@/data/pdfPortfolio";
 import {
   mapProjectRow,
   mapVideoRow,
@@ -67,21 +68,22 @@ export async function fetchPortfolio(force = false): Promise<PortfolioBundle> {
 
     const webFromApi = ((webRes.error ? [] : webRes.data || []) as PortfolioProjectRow[]).map(mapProjectRow);
     // Align with offre.guelichweb.online featured mocks (desired up-to-date versions)
-    const web = mergeFeaturedWebProjects(webFromApi);
+    const web = withPdfWeb(mergeFeaturedWebProjects(webFromApi));
     const graphic = [
       ...featuredGraphic,
+      ...pdfGraphic,
       ...withoutCurated(
         ((graphicRes.error ? [] : graphicRes.data || []) as PortfolioProjectRow[]).map(mapProjectRow),
-        ["portail vers l", "25 days", "four icons"]
+        ["portail vers l", "25 days", "four icons", ...pdfGraphicReplaces]
       ),
     ];
-    const video = [
+    const video = withPdfVideos([
       ...featuredVideo,
       ...withoutCurated(
         ((videoRes.error ? [] : videoRes.data || []) as VideoPortfolioRow[]).map(mapVideoRow),
         ["halloween"]
       ),
-    ];
+    ]);
 
     const bundle: PortfolioBundle = {
       web,

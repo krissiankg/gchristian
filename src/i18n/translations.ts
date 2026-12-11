@@ -127,6 +127,7 @@ const fr = {
     watchVideo: "Voir la vidéo",
     close: "Fermer",
     viewImage: "Agrandir",
+    imagesCount: "visuels",
     of: "sur",
   },
   services: {
@@ -337,6 +338,7 @@ const en: TranslationTree = {
     watchVideo: "Watch video",
     close: "Close",
     viewImage: "Enlarge",
+    imagesCount: "images",
     of: "of",
   },
   services: {

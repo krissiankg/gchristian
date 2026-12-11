@@ -173,6 +173,11 @@ const ProjectsListing = () => {
                       className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                       loading="lazy"
                     />
+                    {project.images.length > 1 && (
+                      <span className="absolute top-3 right-3 font-body text-[10px] tracking-widest uppercase px-2 py-1 bg-background/80 text-foreground border border-border/60">
+                        {project.images.length} {t.projects.imagesCount}
+                      </span>
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     <div className="absolute inset-0 flex flex-col justify-end p-4 sm:p-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                       <div className="flex items-center justify-between gap-3">
@@ -283,6 +288,16 @@ const ProjectsListing = () => {
                 <div
                   className="w-full h-full relative [&>div]:!h-full [&>div]:!p-0 [&_iframe]:absolute [&_iframe]:inset-0 [&_iframe]:h-full [&_iframe]:w-full"
                   dangerouslySetInnerHTML={{ __html: normalizeVideoEmbed(activeVideo.videoEmbed) }}
+                />
+              ) : /\.(mp4|webm)(\?|$)/i.test(activeVideo.videoUrl || "") ? (
+                <video
+                  aria-label={activeVideo.title}
+                  src={activeVideo.videoUrl}
+                  poster={activeVideo.image || undefined}
+                  className="w-full h-full"
+                  controls
+                  autoPlay
+                  playsInline
                 />
               ) : activeVideo.videoUrl || activeVideo.live ? (
                 <iframe

@@ -40,7 +40,7 @@ const fr = {
         desc: "Gestion des pages Facebook et Instagram, création de visuels (flyers, bannières, affiches), suivi des KPI et du ROI, campagnes sponsorisées et animation de la communauté.",
       },
       {
-        year: "2023 – Présent",
+        year: "2015 – Présent",
         role: "Fondateur & Développeur Principal",
         company: "GUELICHWEB — Agence digitale",
         desc: "Sites web, applications, automatisation IA, chatbots WhatsApp, CRM et produits numériques pour les entreprises de la zone UEMOA.",
@@ -251,7 +251,7 @@ const en: TranslationTree = {
         desc: "Facebook and Instagram management, visual assets (flyers, banners, posters), KPI and ROI tracking, paid boosting campaigns and community engagement.",
       },
       {
-        year: "2023 – Present",
+        year: "2015 – Present",
         role: "Founder & Lead Developer",
         company: "GUELICHWEB — Digital agency",
         desc: "Websites, apps, AI automation, WhatsApp chatbots, CRM and digital products for businesses across the WAEMU region.",
